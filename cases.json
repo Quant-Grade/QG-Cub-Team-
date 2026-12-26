@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Signed revision",
+    "expected": "Ready for lead",
+    "input": {
+      "worker": "A",
+      "reviewer": "B",
+      "leader": "C",
+      "brief": 4,
+      "submitted": "patch 7",
+      "reviewed": "patch 7",
+      "current": "patch 7",
+      "approved": true
+    }
+  },
+  {
+    "title": "Later edit",
+    "expected": "Review again",
+    "input": {
+      "worker": "A",
+      "reviewer": "B",
+      "leader": "C",
+      "brief": 4,
+      "submitted": "patch 7",
+      "reviewed": "patch 7",
+      "current": "patch 8",
+      "approved": true
+    }
+  },
+  {
+    "title": "Self-review",
+    "expected": "Separate duties",
+    "input": {
+      "worker": "A",
+      "reviewer": "A",
+      "leader": "C",
+      "brief": 4,
+      "submitted": "patch 7",
+      "reviewed": "patch 7",
+      "current": "patch 7",
+      "approved": true
+    }
+  },
+  {
+    "title": "New brief",
+    "expected": "Refresh brief",
+    "input": {
+      "worker": "A",
+      "reviewer": "B",
+      "leader": "C",
+      "brief": 5,
+      "submitted": "patch 7",
+      "reviewed": "patch 7",
+      "current": "patch 7",
+      "approved": true
+    }
+  },
+  {
+    "title": "Old review",
+    "expected": "Wrong review",
+    "input": {
+      "worker": "A",
+      "reviewer": "B",
+      "leader": "C",
+      "brief": 4,
+      "submitted": "patch 7",
+      "reviewed": "patch 6",
+      "current": "patch 7",
+      "approved": true
+    }
+  },
+  {
+    "title": "Change requested",
+    "expected": "Returned",
+    "input": {
+      "worker": "A",
+      "reviewer": "B",
+      "leader": "C",
+      "brief": 4,
+      "submitted": "patch 7",
+      "reviewed": "patch 7",
+      "current": "patch 7",
+      "approved": false
+    }
+  }
+]
