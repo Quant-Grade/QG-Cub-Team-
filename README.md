@@ -2,7 +2,7 @@
 
 [Quant-Grade](https://github.com/Quant-Grade)  /  [Field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md)  /  Agent orchestration
 
-Cub Team coordinates a leader, a controller, a worker and an independent reviewer. I wanted task ownership to remain clear when the brief changed or two people looked at different revisions.
+A reviewer approves patch 7. The worker fixes one more thing and submits patch 8. Which version is the lead about to accept? Cub Team keeps the brief, the submitted work and the reviewer’s decision together.
 
 [**Download the offline demo**](https://raw.githubusercontent.com/Quant-Grade/QG-Cub-Team-/main/demo.html) · [Project ZIP](https://github.com/Quant-Grade/QG-Cub-Team-/archive/refs/heads/main.zip) · [Engineering notes](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/cub-team.md)
 
@@ -10,11 +10,9 @@ Cub Team coordinates a leader, a controller, a worker and an independent reviewe
 
 The controller coordinates the attempt. The worker supplies the result. An independent review is useful only while the submitted work and the reviewed work still agree.
 
-![Brief → Worker → Reviewer → Decision. Patch approved. Contents changed. Review new revision.](docs/decision.svg)
+![When all three copies are patch 7 the lead can review the result. Changing only the current copy to patch 8 requires another review.](docs/decision.svg)
 
-**Coordination software · review simulation.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
-
-Cub Team separates leadership, coordination, implementation and independent review. A worker can make the requested change. A reviewer can judge it sound. A leader still needs to know that the item awaiting acceptance is the same item that went through that chain.
+The public replay compares fictional patch contents and checks that worker, reviewer and lead are distinct. A match makes the patch ready for the lead’s decision. That is still one step short of acceptance.
 
 ## Follow a shift card
 
@@ -39,9 +37,9 @@ The round store distinguishes a claimed dispatch from an observed outcome. If a 
 
 The round verifier checks the task identifier and the fingerprint of the context the worker received. The worker supplies a goal, an acceptance check and an assumption worth testing. Change the underlying brief while leaving the task identifier alone and the old plan fails the check. That gives a reviewer something concrete to inspect without claiming to know what the worker understood.
 
-## Try the public edition
+## Change the patch after approval
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 6 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![Signed revision — Ready for lead](art/first.svg)
 
@@ -60,7 +58,7 @@ Take the signed result through a one-line edit, a self-review and a changed brie
 
 The hashes here identify sample content. They do not authenticate people or replace signed approvals.
 
-**Look closer.** Keep the approval intact and change the patch. Requiring another review protects the original reviewer from silently approving a later edit.
+Keep the approval intact and change the patch. Requiring another review protects the original reviewer from silently approving a later edit.
 
 ### Run locally
 
